@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Free Codex Beast - Unlimited Coding</title>
+  <script src="https://js.puter.com/v2/"></script>
+  <style>
+    body { font-family: Arial; margin: 20px; background: #111; color: #0f0; }
+    #output { white-space: pre-wrap; background: #000; padding: 15px; border: 1px solid #0f0; min-height: 300px; }
+    button { padding: 10px 20px; background: #0f0; color: black; border: none; cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Free Unlimited Codex in Browser 🔥</h1>
+  <textarea id="prompt" rows="4" cols="80" placeholder="Yahan apna coding prompt daal... jaise 'Make a full MERN stack todo app with auth'"></textarea><br><br>
+  <button onclick="askCodex()">Generate Code Beast Mode</button>
+  <div id="output">Response yahan aayega... 🔥</div>
+
+  <script>
+    async function askCodex() {
+      const prompt = document.getElementById('prompt').value.trim();
+      if (!prompt) { alert("Bhai kuch to likh de!"); return; }
+
+      const output = document.getElementById('output');
+      output.innerHTML = "Codex soch raha hai bhai... ⏳";
+
+      try {
+        const response = await puter.ai.chat(prompt, {
+          model: "openrouter:openai/gpt-5.1-codex-max",  // ya try "openai/o1-mini" agar zyada fast chahiye
+          max_tokens: 8000,  // full long code ke liye
+          temperature: 0.7
+        });
+
+        output.innerHTML = "<pre>" + response.message.content + "</pre>";
+        console.log("Full raw response:", response);
+      } catch (err) {
+        output.innerHTML = "Error aa gaya bhai: " + err.message + "<br>Try refresh ya prompt chhota kar.";
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>
